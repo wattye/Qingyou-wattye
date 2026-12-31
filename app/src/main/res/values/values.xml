@@ -1,0 +1,11 @@
+<resources>
+    <string name="service_description">仅用于本机自动记账。开启后，在微信和支付宝中查找支付结果标题，读取成功页上的金额和商家。不会点击、操作手机或上传内容，可随时关闭。</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">#F6F8F4</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#11795F</item>
+    </style>
+    <color name="icon_bg">#08634E</color>
+</resources>

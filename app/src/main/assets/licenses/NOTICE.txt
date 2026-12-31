@@ -1,0 +1,8 @@
+# 青柚记账 1.0.6 第三方组件
+
+- 语音模型 SenseVoiceSmall 由 FunAudioLLM 与阿里巴巴 FunASR 团队提供。原始项目 https://github.com/FunAudioLLM/SenseVoice 。Copyright (C) 2023 Alibaba Group. All rights reserved. 依照 FunASR Model Open Source License Agreement v1.1 使用。协议见 https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE 及包内 assets/licenses/funasr-license.txt。
+- 使用 k2-fsa 转换的 int8 ONNX 版，模型文件与词表未再次修改。下载自 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.tar.bz2 。原包 SHA-256 为 7d1efa2138a65b0b488df37f8b89e3d91a60676e416f515b952358d83dfd347e。
+- sherpa-onnx 1.13.8 Android 版遵循 Apache 2.0，见 https://github.com/k2-fsa/sherpa-onnx/releases/tag/v1.13.8 。sherpa-onnx-static-link-onnxruntime-1.13.8.aar 的 SHA-256 为 b22c3fc1b6a45666d28892bb2f7694beeb77a8362d7ebd77c1a5431ec9435471。内含 ONNX Runtime，© Microsoft Corporation，MIT 许可。对应文本随 APK 存放于 assets/licenses。
+- Google ML Kit 中文文本识别 16.0.1 采用内置模型。条款见 https://developers.google.com/ml-kit/terms 。SDK 由 Gradle 获取。
+
+- AndroidX CameraX 1.4.2 由 Google 提供，依 Apache 2.0 许可使用。见 https://developer.android.com/jetpack/androidx/releases/camera 。相机预览和静态图像内存捕获通过 camera-camera2、camera-lifecycle 和 camera-view 实现。青柚不开启录像用例。
