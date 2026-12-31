@@ -1,6 +1,6 @@
 # Qingyou
 
-从 [Releases](../../releases/latest) 下载 Qingyou.apk。自行编译时，请先将同一版本的 model.int8.onnx 放入 app/src/main/assets/sense/ 目录，再运行 gradlew assembleDebug。
+从 [Releases](https://github.com/wattye/Qingyou-wattye/releases/latest) 下载 Qingyou.apk。自行编译时，请先用 ZIP 工具从安装包提取 assets/sense/model.int8.onnx 并 放入 app/src/main/assets/sense/ 目录，再运行 gradlew assembleDebug。
 
 此源码包不含设备测试、录音及本地签名脚本。
 
@@ -11,15 +11,11 @@ Android 9 及以上，目标 Android 15。Kotlin、Compose 和 SQLite。包名 c
 
 ## 构建与验证
 
-使用 JDK 21、Android SDK 35、build-tools 35.0.0，设置 ANDROID_HOME 指向 SDK。建议在纯英文路径解压项目。首次构建时 Gradle 需要联网下载构建依赖，运行应用不需要联网。中文语音模型已放在 app/src/main/assets/sense，运行库在 app/libs。使用原 Windows 用户的 release.ps1 会调用该账户的签名材料，源码包不含密钥。
+使用 JDK 21、Android SDK 35、build-tools 35.0.0，设置 ANDROID_HOME 指向 SDK。建议在纯英文路径解压项目。首次构建时 Gradle 需要联网下载构建依赖，运行应用不需要联网。
 
 ```powershell
-.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest
-.\gradlew.bat :app:assembleRelease
-.\release.ps1 -SkipBuild
+.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
 ```
-
-在专用空白模拟器中安装调试版和测试包，运行 cn.qingyou.ledger.classic.debug.test/androidx.test.runner.AndroidJUnitRunner。集成测试写入模拟数据。同一模拟器连续运行需要使用独立测试数据目录或全新调试安装，避免上轮 2 分钟内同额付款触发去重。不可清空用户账本。PhotoTest 和 PhotoFlowTest 覆盖转账、退款、收支冲突、整张小票、混合账单列表、长截图分段、微信消息多卡片、内存拍照与批量保存失败回滚。BillSwipeTest 覆盖按日筛选、按月合计、空日期、点按收起和同额账单的删除。验证结果见开发进度.md。
 
 ## 代码位置
 
@@ -36,5 +32,4 @@ Android 9 及以上，目标 Android 15。Kotlin、Compose 和 SQLite。包名 c
 - PaymentParser.kt 与 Capture.kt 在原版识别基础上适配商家扫码结果。支付应用可能不提供可读金额，不能保证完全捕获。
 - LedgerDb.kt 和 Dialogs.kt 在账本改名时同步更新账单、预算、期初余额、自定义项目和分类记忆。预算按账本、月份和分类清除，期初余额按账本和账户清除。
 - MerchantRules.kt 管理商家分类记忆。按账本、商家和收支方向修改分类或删除，批量清空仅限当前账本。旧版通用记忆单独列出。
-- androidTest/assets/lunch.wav 和 voice 目录是本机合成的普通话测试句，仅用于自动测试，不进正式 APK。
 - release/第三方说明.md 列出新增依赖及语音模型来源。
